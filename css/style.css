@@ -5,9 +5,9 @@
 :root {
   --ink: #14323d;
   --ink-soft: #4a6169;
-  --teal: #0d6f78;
-  --teal-dark: #094f56;
-  --aqua: #e4f2f1;
+  --teal: #af416b;        /* hlavní barva (malinová) */
+  --teal-dark: #8a2f53;
+  --aqua: #f8e6ed;
   --sand: #faf6ef;
   --white: #ffffff;
   --line: #dbe4e3;
@@ -40,9 +40,18 @@ body {
   font-size: 1.0625rem;      /* 17 px – dobře čitelné na mobilu */
   line-height: 1.65;
   color: var(--ink);
-  background: var(--white);
+  background: var(--sand);
   /* místo pro spodní lištu na mobilu */
   padding-bottom: 76px;
+}
+
+/* akvarelové pozadí celého webu – pevná vrstva, funguje i na iPhonu */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/pozadi.png") center / cover no-repeat;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -226,7 +235,7 @@ html:not(.js) .nav ul { display: flex; flex-wrap: wrap; }
 html:not(.js) .nav-toggle { display: none; }
 
 /* ---------- Úvod (hero) ---------- */
-.hero { background: var(--sand); }
+.hero { background: rgba(250, 246, 239, .55); }
 .hero-inner { display: flex; flex-direction: column-reverse; padding-block: 0 2rem; }
 .hero-text { padding-top: 1.75rem; }
 .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 36rem; margin-bottom: 1.5rem; }
@@ -253,8 +262,8 @@ html:not(.js) .nav-toggle { display: none; }
 .facts-list span { color: #cfe6e6; font-size: .95rem; }
 
 /* ---------- Sekce ---------- */
-.section { padding-block: 3.5rem; }
-.section-tint { background: var(--aqua); }
+.section { padding-block: 3.5rem; background: rgba(255, 255, 255, .7); }
+.section-tint { background: rgba(248, 230, 237, .72); }
 .section-head { margin-bottom: 1.75rem; max-width: 42rem; }
 .section-sub { color: var(--ink-soft); font-size: 1.1rem; }
 
@@ -362,7 +371,7 @@ html:not(.js) .nav-toggle { display: none; }
   margin-top: 1.5rem;
   padding: 1.5rem;
   border-radius: var(--radius);
-  background: var(--ink);
+  background: var(--teal-dark);
   color: var(--white);
 }
 .callout h3 { color: var(--white); }
