@@ -160,6 +160,9 @@ p { margin: 0 0 1em; }
 }
 .header-call-text { display: none; }
 
+/* na mobilu je rezervace ve spodní liště */
+.header-book { display: none; min-height: 44px; padding: .5rem 1.25rem; }
+
 .nav-toggle {
   width: 48px;
   height: 48px;
@@ -452,6 +455,7 @@ html:not(.js) .nav-toggle { display: none; }
   .js .nav a { border: 0; font-size: 1rem; padding: .6rem .9rem; border-radius: 999px; }
   .brand { margin-right: auto; }
   .header-call { margin-left: .75rem; }
+  .header-book { display: inline-flex; margin-left: .5rem; }
 
   .hero-inner {
     flex-direction: row;
